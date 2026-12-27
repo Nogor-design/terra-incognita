@@ -1,0 +1,53 @@
+name: Weekly Colorado survey
+on:
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: colorado-survey
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run ingest
+      - run: npm test
+      - run: npm run report
+      - run: npm run spatial
+      - uses: actions/checkout@v4
+        with:
+          ref: surveys
+          path: published
+      - name: Publish verified aggregate snapshot and reports
+        run: |
+          cp data/observations.json published/data/
+          cp reports/weekly.md reports/evidence.md published/reports/
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/observations.json reports/weekly.md reports/evidence.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Colorado survey $(date -u +%F)"
+            git push origin HEAD:surveys
+          fi
+      - name: Mirror into configured Supabase project
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SECRET_KEY" ]; then
+            npm run spatial -- --publish
+          fi
+      - run: cat reports/weekly.md >> "$GITHUB_STEP_SUMMARY"

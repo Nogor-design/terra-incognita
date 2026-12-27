@@ -1,0 +1,674 @@
+{
+  "A01": {
+    "region": "Wyoming Basin",
+    "purity": 0.68,
+    "elevation": 2074,
+    "relief": 667
+  },
+  "A02": {
+    "region": "Wyoming Basin",
+    "purity": 0.92,
+    "elevation": 1949,
+    "relief": 311
+  },
+  "A03": {
+    "region": "Wyoming Basin",
+    "purity": 1,
+    "elevation": 2039,
+    "relief": 237
+  },
+  "A04": {
+    "region": "Southern Rockies",
+    "purity": 0.8,
+    "elevation": 2303,
+    "relief": 749
+  },
+  "A05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2696,
+    "relief": 966
+  },
+  "A06": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2523,
+    "relief": 313
+  },
+  "A07": {
+    "region": "Southern Rockies",
+    "purity": 0.88,
+    "elevation": 2838,
+    "relief": 793
+  },
+  "A08": {
+    "region": "Southern Rockies",
+    "purity": 0.8,
+    "elevation": 2064,
+    "relief": 892
+  },
+  "A09": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1622,
+    "relief": 304
+  },
+  "A10": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1534,
+    "relief": 155
+  },
+  "A11": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1458,
+    "relief": 227
+  },
+  "A12": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1290,
+    "relief": 158
+  },
+  "A13": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1239,
+    "relief": 179
+  },
+  "A14": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1139,
+    "relief": 98
+  },
+  "B01": {
+    "region": "Colorado Plateaus",
+    "purity": 1,
+    "elevation": 1847,
+    "relief": 657
+  },
+  "B02": {
+    "region": "Colorado Plateaus",
+    "purity": 0.88,
+    "elevation": 1935,
+    "relief": 397
+  },
+  "B03": {
+    "region": "Colorado Plateaus",
+    "purity": 0.52,
+    "elevation": 2108,
+    "relief": 586
+  },
+  "B04": {
+    "region": "Southern Rockies",
+    "purity": 0.84,
+    "elevation": 2430,
+    "relief": 1091
+  },
+  "B05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2647,
+    "relief": 846
+  },
+  "B06": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2661,
+    "relief": 697
+  },
+  "B07": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3072,
+    "relief": 945
+  },
+  "B08": {
+    "region": "Southern Rockies",
+    "purity": 0.72,
+    "elevation": 1915,
+    "relief": 1129
+  },
+  "B09": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1490,
+    "relief": 111
+  },
+  "B10": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1429,
+    "relief": 108
+  },
+  "B11": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1365,
+    "relief": 127
+  },
+  "B12": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1362,
+    "relief": 148
+  },
+  "B13": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1278,
+    "relief": 126
+  },
+  "B14": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1150,
+    "relief": 94
+  },
+  "C01": {
+    "region": "Colorado Plateaus",
+    "purity": 1,
+    "elevation": 2118,
+    "relief": 723
+  },
+  "C02": {
+    "region": "Colorado Plateaus",
+    "purity": 1,
+    "elevation": 2225,
+    "relief": 548
+  },
+  "C03": {
+    "region": "Colorado Plateaus",
+    "purity": 0.64,
+    "elevation": 2353,
+    "relief": 986
+  },
+  "C04": {
+    "region": "Southern Rockies",
+    "purity": 0.96,
+    "elevation": 2926,
+    "relief": 1223
+  },
+  "C05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2501,
+    "relief": 863
+  },
+  "C06": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2920,
+    "relief": 960
+  },
+  "C07": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3270,
+    "relief": 882
+  },
+  "C08": {
+    "region": "Southern Rockies",
+    "purity": 0.68,
+    "elevation": 2299,
+    "relief": 1098
+  },
+  "C09": {
+    "region": "High Plains",
+    "purity": 0.96,
+    "elevation": 1654,
+    "relief": 251
+  },
+  "C10": {
+    "region": "High Plains",
+    "purity": 0.8,
+    "elevation": 1614,
+    "relief": 259
+  },
+  "C11": {
+    "region": "High Plains",
+    "purity": 0.6,
+    "elevation": 1506,
+    "relief": 198
+  },
+  "C12": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1475,
+    "relief": 162
+  },
+  "C13": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1333,
+    "relief": 134
+  },
+  "C14": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1186,
+    "relief": 129
+  },
+  "D01": {
+    "region": "Colorado Plateaus",
+    "purity": 1,
+    "elevation": 1594,
+    "relief": 666
+  },
+  "D02": {
+    "region": "Colorado Plateaus",
+    "purity": 0.92,
+    "elevation": 1845,
+    "relief": 989
+  },
+  "D03": {
+    "region": "Southern Rockies",
+    "purity": 0.8,
+    "elevation": 2545,
+    "relief": 1248
+  },
+  "D04": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2656,
+    "relief": 1089
+  },
+  "D05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3110,
+    "relief": 1201
+  },
+  "D06": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3405,
+    "relief": 848
+  },
+  "D07": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2918,
+    "relief": 685
+  },
+  "D08": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2553,
+    "relief": 877
+  },
+  "D09": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.84,
+    "elevation": 2085,
+    "relief": 575
+  },
+  "D10": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1908,
+    "relief": 295
+  },
+  "D11": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.84,
+    "elevation": 1711,
+    "relief": 177
+  },
+  "D12": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1570,
+    "relief": 143
+  },
+  "D13": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1412,
+    "relief": 158
+  },
+  "D14": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1268,
+    "relief": 115
+  },
+  "E01": {
+    "region": "Colorado Plateaus",
+    "purity": 0.64,
+    "elevation": 2274,
+    "relief": 926
+  },
+  "E02": {
+    "region": "Colorado Plateaus",
+    "purity": 0.88,
+    "elevation": 1925,
+    "relief": 959
+  },
+  "E03": {
+    "region": "Colorado Plateaus",
+    "purity": 0.88,
+    "elevation": 1929,
+    "relief": 925
+  },
+  "E04": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2832,
+    "relief": 1006
+  },
+  "E05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2992,
+    "relief": 979
+  },
+  "E06": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3191,
+    "relief": 1273
+  },
+  "E07": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2814,
+    "relief": 452
+  },
+  "E08": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2638,
+    "relief": 849
+  },
+  "E09": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.6,
+    "elevation": 1954,
+    "relief": 1201
+  },
+  "E10": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1801,
+    "relief": 355
+  },
+  "E11": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1603,
+    "relief": 258
+  },
+  "E12": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.68,
+    "elevation": 1446,
+    "relief": 142
+  },
+  "E13": {
+    "region": "High Plains",
+    "purity": 0.92,
+    "elevation": 1338,
+    "relief": 135
+  },
+  "E14": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1265,
+    "relief": 143
+  },
+  "F01": {
+    "region": "Colorado Plateaus",
+    "purity": 0.96,
+    "elevation": 1872,
+    "relief": 468
+  },
+  "F02": {
+    "region": "Southern Rockies",
+    "purity": 0.56,
+    "elevation": 2362,
+    "relief": 823
+  },
+  "F03": {
+    "region": "Southern Rockies",
+    "purity": 0.56,
+    "elevation": 2506,
+    "relief": 1155
+  },
+  "F04": {
+    "region": "Southern Rockies",
+    "purity": 0.96,
+    "elevation": 2868,
+    "relief": 1211
+  },
+  "F05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2934,
+    "relief": 721
+  },
+  "F06": {
+    "region": "Southern Rockies",
+    "purity": 0.96,
+    "elevation": 2874,
+    "relief": 886
+  },
+  "F07": {
+    "region": "Southern Rockies",
+    "purity": 0.64,
+    "elevation": 2495,
+    "relief": 1286
+  },
+  "F08": {
+    "region": "Southern Rockies",
+    "purity": 0.8,
+    "elevation": 2375,
+    "relief": 1175
+  },
+  "F09": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.92,
+    "elevation": 1615,
+    "relief": 353
+  },
+  "F10": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1456,
+    "relief": 190
+  },
+  "F11": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1360,
+    "relief": 179
+  },
+  "F12": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1289,
+    "relief": 153
+  },
+  "F13": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.96,
+    "elevation": 1207,
+    "relief": 176
+  },
+  "F14": {
+    "region": "High Plains",
+    "purity": 0.76,
+    "elevation": 1152,
+    "relief": 160
+  },
+  "G01": {
+    "region": "Colorado Plateaus",
+    "purity": 0.84,
+    "elevation": 2107,
+    "relief": 550
+  },
+  "G02": {
+    "region": "Southern Rockies",
+    "purity": 0.84,
+    "elevation": 2664,
+    "relief": 846
+  },
+  "G03": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3285,
+    "relief": 1014
+  },
+  "G04": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3435,
+    "relief": 823
+  },
+  "G05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 3282,
+    "relief": 930
+  },
+  "G06": {
+    "region": "Arizona/New Mexico Plateau",
+    "purity": 0.56,
+    "elevation": 2467,
+    "relief": 730
+  },
+  "G07": {
+    "region": "Arizona/New Mexico Plateau",
+    "purity": 0.96,
+    "elevation": 2309,
+    "relief": 167
+  },
+  "G08": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2711,
+    "relief": 1080
+  },
+  "G09": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.8,
+    "elevation": 1889,
+    "relief": 475
+  },
+  "G10": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1669,
+    "relief": 391
+  },
+  "G11": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1412,
+    "relief": 237
+  },
+  "G12": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1332,
+    "relief": 224
+  },
+  "G13": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.88,
+    "elevation": 1306,
+    "relief": 215
+  },
+  "G14": {
+    "region": "High Plains",
+    "purity": 0.52,
+    "elevation": 1176,
+    "relief": 172
+  },
+  "H01": {
+    "region": "Colorado Plateaus",
+    "purity": 1,
+    "elevation": 1797,
+    "relief": 517
+  },
+  "H02": {
+    "region": "Colorado Plateaus",
+    "purity": 0.8,
+    "elevation": 2149,
+    "relief": 729
+  },
+  "H03": {
+    "region": "Southern Rockies",
+    "purity": 0.52,
+    "elevation": 2191,
+    "relief": 986
+  },
+  "H04": {
+    "region": "Southern Rockies",
+    "purity": 0.96,
+    "elevation": 2373,
+    "relief": 940
+  },
+  "H05": {
+    "region": "Southern Rockies",
+    "purity": 1,
+    "elevation": 2857,
+    "relief": 1287
+  },
+  "H06": {
+    "region": "Southern Rockies",
+    "purity": 0.64,
+    "elevation": 2847,
+    "relief": 983
+  },
+  "H07": {
+    "region": "Arizona/New Mexico Plateau",
+    "purity": 1,
+    "elevation": 2324,
+    "relief": 108
+  },
+  "H08": {
+    "region": "Southern Rockies",
+    "purity": 0.64,
+    "elevation": 2720,
+    "relief": 1036
+  },
+  "H09": {
+    "region": "Southern Rockies",
+    "purity": 0.96,
+    "elevation": 2252,
+    "relief": 641
+  },
+  "H10": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.84,
+    "elevation": 1771,
+    "relief": 487
+  },
+  "H11": {
+    "region": "Southwestern Tablelands",
+    "purity": 1,
+    "elevation": 1693,
+    "relief": 295
+  },
+  "H12": {
+    "region": "Southwestern Tablelands",
+    "purity": 0.92,
+    "elevation": 1625,
+    "relief": 233
+  },
+  "H13": {
+    "region": "High Plains",
+    "purity": 0.8,
+    "elevation": 1412,
+    "relief": 184
+  },
+  "H14": {
+    "region": "High Plains",
+    "purity": 1,
+    "elevation": 1202,
+    "relief": 160
+  }
+}

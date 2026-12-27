@@ -1,0 +1,334 @@
+nav {
+  gap: clamp(12px, 2.2vw, 50px);
+}
+.research .side {
+  width: clamp(402px, 32vw, 565px);
+}
+.research .back {
+  display: flex;
+  margin: 0 0 22px;
+}
+.research .body h2 {
+  margin: 6px 0;
+}
+.runstamp,
+.listNote,
+.research small {
+  color: #536155;
+  font-size: 12px;
+}
+.runstamp {
+  margin-top: 7px;
+}
+.totals {
+  display: flex;
+  margin: 17px 0;
+  justify-content: space-between;
+}
+.totals > div {
+  flex: 1;
+  border-right: 1px solid var(--line);
+  font-size: 12px;
+  color: #576459;
+}
+.totals > div + div {
+  padding-left: 7%;
+}
+.totals > div:last-child {
+  border: 0;
+}
+.totals b {
+  display: block;
+  font: 600 30px/1.15 var(--serif);
+  color: #174f39;
+}
+.tabs,
+.picker,
+.papers form,
+.testbar {
+  display: flex;
+  gap: 8px;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+}
+.tabs button {
+  font-weight: 600;
+  padding: 10px 0;
+  border-bottom: 3px solid transparent;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--green);
+  border-color: currentColor;
+}
+.picker {
+  margin: 14px 0 7px;
+}
+.picker select,
+.papers input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #bbc0b7;
+  background: #fffef9;
+  border-radius: 7px;
+  padding: 9px;
+  font-size: 13px;
+}
+.listNote {
+  margin: 7px var(--pad) 0;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.candidate {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  width: calc(100% - var(--pad) * 2);
+  margin: 0 var(--pad);
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.candidate:hover {
+  background: #f2f3e9;
+}
+.candidate span span,
+.candidate small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.candidate strong {
+  font: 600 clamp(18px, 1.35vw, 23px)/1.1 var(--serif);
+  letter-spacing: -0.03em;
+}
+.score {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, white);
+  background: color-mix(in srgb, var(--tone) 10%, white);
+  border-radius: 50%;
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+}
+.survey-map .state,
+.survey-map .city {
+  display: none;
+}
+.survey-map.closeup .city {
+  display: block;
+}
+.rank-dot {
+  display: grid;
+  place-items: center;
+  background: #173d2e;
+  color: white;
+  border: 1px solid white;
+  border-radius: 50%;
+  font:
+    600 12px "Inter Variable",
+    sans-serif;
+  pointer-events: none;
+  box-shadow: 0 1px 4px #0004;
+}
+.heat-key {
+  position: absolute;
+  bottom: 24px;
+  left: 16px;
+  display: flex;
+  gap: 11px;
+  padding: 11px 13px;
+  align-items: center;
+  font-size: 12px;
+  pointer-events: none;
+}
+.heat-key strong {
+  display: block;
+}
+.heat-key span {
+  white-space: nowrap;
+}
+.research .links {
+  margin: 12px 0 15px;
+}
+.research .compare div {
+  padding: 10px;
+  font-size: 12px;
+}
+.research .compare strong {
+  font-size: 20px;
+}
+.research .wide {
+  width: 100%;
+}
+.research .report h2 {
+  font-size: 25px;
+}
+.papers form {
+  margin: 10px 0;
+}
+.papers .action {
+  margin: 0;
+}
+.papers div a {
+  display: block;
+  margin: 12px 0;
+}
+.testbar {
+  font-size: 12px;
+  margin: 10px 0;
+  align-items: center;
+}
+.testbar span {
+  width: 104px;
+}
+.testbar > div {
+  flex: 1;
+  background: #ece9db;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.testbar > div > div {
+  background: #307354;
+  height: 10px;
+}
+.testbar b {
+  width: 26px;
+  text-align: right;
+}
+@media (max-width: 1100px) {
+  nav {
+    gap: 16px;
+  }
+  .heat-key strong {
+    display: none;
+  }
+  .research .side {
+    width: 366px;
+  }
+}
+@media (max-width: 960px) {
+  nav button {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .export span {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  nav {
+    gap: 7px;
+  }
+  nav svg {
+    display: none;
+  }
+  nav button {
+    font-size: clamp(10px, 3vw, 14px);
+  }
+  .research .side {
+    width: 100%;
+  }
+  .research .atlas {
+    height: 30dvh;
+  }
+  .heat-key {
+    font-size: 10px;
+    bottom: 4px;
+    left: 5px;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  .heat-key i {
+    width: 8px;
+    height: 8px;
+    margin-right: 3px;
+  }
+  .research .credits {
+    font-size: 8px;
+  }
+  .rank-dot {
+    font-size: 10px;
+    width: 17px !important;
+    height: 17px !important;
+    margin: -8px !important;
+  }
+  .totals {
+    margin: 9px 0;
+  }
+  .totals b {
+    font-size: 22px;
+  }
+  .tabs button {
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  .picker {
+    margin: 9px 0 4px;
+  }
+  .picker select {
+    padding: 7px;
+  }
+  .candidate {
+    padding: 12px 0;
+  }
+  .candidate small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .heat-key {
+    bottom: 18px;
+  }
+  .research .compare div {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+
+@media (min-width: 741px) and (max-width: 1020px) and (max-aspect-ratio: 6/5) {
+  .research {
+    flex-direction: column-reverse;
+  }
+  .research .side {
+    width: 100%;
+    flex: 1;
+  }
+  .research .atlas {
+    flex: none;
+    height: 39dvh;
+  }
+  .totals > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .research .controls {
+    padding-top: 12px;
+  }
+  .totals {
+    margin: 6px 0;
+  }
+  .totals b {
+    font-size: 23px;
+  }
+  .runstamp {
+    margin: 5px 0;
+  }
+  .research .candidate {
+    padding: 10px 0;
+  }
+}
+@media (min-width: 741px) and (max-width: 1020px) and (max-aspect-ratio: 6/5) {
+  .heat-key {
+    bottom: 4px;
+    padding: 6px 10px;
+  }
+}

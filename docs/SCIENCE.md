@@ -1,5 +1,7 @@
 # Evidence, model and limitations
 
+> This page describes the original atlas. See [Research v0.2](RESEARCH.md) for the automated scan, weekly updates, PostGIS and current roadmap.
+
 ## Inputs
 
 The [catalog](../src/catalog.js) contains proposed study centers and editorial ratings. The [snapshot](../src/counts.json) holds aggregate responses for each lead. [Model code](../src/model.js) is shared by the refresh script and UI. Only the record-gap component is computed from observations. All other scores are provisional judgments about the research question.

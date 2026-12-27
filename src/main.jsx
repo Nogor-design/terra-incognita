@@ -8,6 +8,7 @@ import React, {
 import { createRoot } from "react-dom/client";
 import {
   Compass,
+  ChartNoAxesCombined,
   Bookmark,
   BookOpen,
   Download,
@@ -22,6 +23,7 @@ import {
   ScanSearch,
   Check,
 } from "lucide-react";
+const Research = React.lazy(() => import("./Research.jsx"));
 import Atlas from "./Atlas";
 import { taxa, leads, sources } from "./catalog";
 import {
@@ -37,6 +39,7 @@ import snapshot from "./counts.json";
 import "@fontsource-variable/inter";
 import "@fontsource/source-serif-4/600.css";
 import "./style.css";
+import "./research.css";
 
 const priorities = ["High", "Medium", "Lower"],
   groups = [...new Set(taxa.map((t) => t[0]))];
@@ -76,6 +79,20 @@ function Method() {
   return (
     <>
       <h2>Methodology</h2>
+      <h3>Research · automated scan</h3>
+      <p>
+        The Research tab compares the share of records in 17 orders across 112
+        cells. Scores rank reporting gaps against terrain-matched cells. Read
+        the weekly report for historical checks and limitations.{" "}
+        <a
+          href="https://github.com/Nogor-design/terra-incognita/blob/main/docs/RESEARCH.md"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Full model
+        </a>
+      </p>
+      <h3>Map · curated leads</h3>
       <p>
         Each pin is a proposed Colorado study area. The 12 starting questions
         are editorial hypotheses. Illustrations are AI-generated field guide
@@ -209,7 +226,10 @@ function Lookup({ lead, done, label }) {
   );
 }
 function App() {
-  const [view, setView] = useState("Map"),
+  const researchRef = useRef();
+  const [view, setView] = useState(
+      location.hash === "#research" ? "Research" : "Map",
+    ),
     [selected, select] = useState(""),
     [hover, setHover] = useState(""),
     [modal, setModal] = useState("");
@@ -291,6 +311,11 @@ function App() {
       setModal(v);
       return;
     }
+    history.replaceState(
+      null,
+      "",
+      v === "Research" ? "#research" : location.pathname,
+    );
     setView(v);
     select("");
     setHover("");
@@ -344,6 +369,7 @@ function App() {
         <nav>
           {[
             ["Map", Compass],
+            ["Research", ChartNoAxesCombined],
             ["Explore", ScanSearch],
             ["Saved", Bookmark],
             ["Methodology", BookOpen],
@@ -361,261 +387,280 @@ function App() {
         <button
           className="export"
           aria-label="Export CSV"
-          disabled={!exporting.length}
-          onClick={download}
+          disabled={view !== "Research" && !exporting.length}
+          onClick={
+            view === "Research"
+              ? () => researchRef.current?.exportCsv()
+              : download
+          }
         >
           <Download size={18} />
           <span>Export CSV</span>
         </button>
       </header>
-      <main>
-        <section className="side">
-          {warning && (
-            <div role="alert">Storage unavailable. Export before closing.</div>
-          )}
-          {explore ? (
-            <div className="body">
-              <h1>Explore coverage</h1>
-              <p>
-                Select a point in the Colorado region or move the study square
-                to compare a taxon with records nearby.
-              </p>
-              <label>
-                Study group
-                <select
-                  value={tax}
-                  onChange={(e) => {
-                    setTax(+e.target.value);
-                    setResult(null);
-                  }}
-                >
-                  {taxa.map(([g, t], i) => (
-                    <option value={i} key={t}>
-                      {g} · {t}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <p>
-                Center · {point.lat.toFixed(2)}°, {point.lng.toFixed(2)}°
-              </p>
-              <div className="shift">
-                {[
-                  ["West", 0, -0.25],
-                  ["North", 0.25, 0],
-                  ["South", -0.25, 0],
-                  ["East", 0, 0.25],
-                ].map(([name, a, b]) => (
-                  <button
-                    key={name}
-                    disabled={
-                      Math.abs(point.lat + a - 39) > 3 ||
-                      Math.abs(point.lng + b + 105.5) > 5
-                    }
-                    onClick={() =>
-                      pick({ lat: point.lat + a, lng: point.lng + b })
-                    }
+      {view === "Research" ? (
+        <React.Suspense
+          fallback={<main className="body">Loading survey…</main>}
+        >
+          <Research ref={researchRef} />
+        </React.Suspense>
+      ) : (
+        <main>
+          <section className="side">
+            {warning && (
+              <div role="alert">
+                Storage unavailable. Export before closing.
+              </div>
+            )}
+            {explore ? (
+              <div className="body">
+                <h1>Explore coverage</h1>
+                <p>
+                  Select a point in the Colorado region or move the study square
+                  to compare a taxon with records nearby.
+                </p>
+                <label>
+                  Study group
+                  <select
+                    value={tax}
+                    onChange={(e) => {
+                      setTax(+e.target.value);
+                      setResult(null);
+                    }}
                   >
-                    {name}
-                  </button>
-                ))}
-              </div>
-              <Lookup
-                key={[tax, point.lat, point.lng].join(":")}
-                lead={custom}
-                done={setResult}
-                label="Compare GBIF records"
-              />
-              {result && <Counts lead={custom} />}
-              <p>
-                The inner square spans 0.5° and the outer square spans 1.5°.
-                Export the comparison to keep it.
-              </p>
-            </div>
-          ) : active ? (
-            <div className="body" key={active.id}>
-              <div className="line">
-                <button className="back" onClick={() => select("")}>
-                  <ArrowLeft size={17} /> Back to leads
-                </button>
-                {star(active)}
-              </div>
-              <div className="identity">
-                <Thumb i={active.icon} />
-                <div>
-                  <small>
-                    {active.id} · {active.group}
-                  </small>
-                  <h2>{active.title}</h2>
-                  {active.place}, CO
+                    {taxa.map(([g, t], i) => (
+                      <option value={i} key={t}>
+                        {g} · {t}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <p>
+                  Center · {point.lat.toFixed(2)}°, {point.lng.toFixed(2)}°
+                </p>
+                <div className="shift">
+                  {[
+                    ["West", 0, -0.25],
+                    ["North", 0.25, 0],
+                    ["South", -0.25, 0],
+                    ["East", 0, 0.25],
+                  ].map(([name, a, b]) => (
+                    <button
+                      key={name}
+                      disabled={
+                        Math.abs(point.lat + a - 39) > 3 ||
+                        Math.abs(point.lng + b + 105.5) > 5
+                      }
+                      onClick={() =>
+                        pick({ lat: point.lat + a, lng: point.lng + b })
+                      }
+                    >
+                      {name}
+                    </button>
+                  ))}
                 </div>
+                <Lookup
+                  key={[tax, point.lat, point.lng].join(":")}
+                  lead={custom}
+                  done={setResult}
+                  label="Compare GBIF records"
+                />
+                {result && <Counts lead={custom} />}
+                <p>
+                  The inner square spans 0.5° and the outer square spans 1.5°.
+                  Export the comparison to keep it.
+                </p>
               </div>
-              <div className="line">
-                <b>
-                  <i className={active.priority} />
-                  {active.priority} priority
-                </b>
-                <strong>{active.score} / 100</strong>
-              </div>
-              <details>
-                <summary>View score breakdown</summary>
-                {factors.map((f, i) => (
-                  <div key={f} className="line">
-                    {f}
-                    <b>
-                      {(active.values[i] * weights[i]).toFixed(1)} /{" "}
-                      {weights[i]}
-                    </b>
-                  </div>
-                ))}
-                <button
-                  className="back"
-                  onClick={() => setModal("Methodology")}
-                >
-                  How scoring works
-                </button>
-              </details>
-              <h3>Research question</h3>
-              <p>{active.question}</p>
-              <p>Map centers represent proposed study areas only.</p>
-              <Counts lead={active} />
-              <Lookup
-                lead={active}
-                label="Refresh counts"
-                done={(d) => setCounts({ ...counts, [active.id]: d })}
-              />
-              <h3>Alternative explanation</h3>
-              <p>{active.alternative}</p>
-              <h3>Next check</h3>
-              <p>{active.next}</p>
-              <h3>Sources</h3>
-              {active.refs.map((r) => (
-                <a
-                  className="source"
-                  key={r}
-                  href={sources[r][1]}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {sources[r][0]} <ExternalLink size={14} />
-                </a>
-              ))}
-              <h3>Research notes</h3>
-              <textarea
-                aria-label="Research notes"
-                placeholder="Add a note for your review…"
-                value={book[active.id]?.notes || ""}
-                onChange={(e) => write(active.id, { notes: e.target.value })}
-              />
-              <small>Stored in this browser. Included in CSV exports.</small>
-            </div>
-          ) : (
-            <>
-              <div className="controls">
-                <h1>{view === "Saved" ? "Saved leads" : "Discovery leads"}</h1>
-                <div className="search">
-                  <label>
-                    <Search size={19} />
-                    <input
-                      type="search"
-                      aria-label="Search leads"
-                      placeholder="Search leads, species, habitats…"
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                    />
-                  </label>
-                  <button onClick={() => setModal("Filters")}>
-                    <SlidersHorizontal size={17} />
-                    Filters{filters.length ? " (" + filters.length + ")" : ""}
+            ) : active ? (
+              <div className="body" key={active.id}>
+                <div className="line">
+                  <button className="back" onClick={() => select("")}>
+                    <ArrowLeft size={17} /> Back to leads
                   </button>
+                  {star(active)}
+                </div>
+                <div className="identity">
+                  <Thumb i={active.icon} />
+                  <div>
+                    <small>
+                      {active.id} · {active.group}
+                    </small>
+                    <h2>{active.title}</h2>
+                    {active.place}, CO
+                  </div>
                 </div>
                 <div className="line">
-                  <span aria-live="polite">
-                    {list.length} {list.length === 1 ? "lead" : "leads"}
-                  </span>
-                  <label>
-                    Sort by{" "}
-                    <span className="sort">
-                      {sort}
-                      <ChevronDown size={15} />
-                      <select
-                        aria-label="Sort by"
-                        value={sort}
-                        onChange={(e) => setSort(e.target.value)}
-                      >
-                        <option>Priority</option>
-                        <option>Record gap</option>
-                        <option>Name</option>
-                      </select>
-                    </span>
-                  </label>
+                  <b>
+                    <i className={active.priority} />
+                    {active.priority} priority
+                  </b>
+                  <strong>{active.score} / 100</strong>
                 </div>
-              </div>
-              <div className="rows">
-                {!list.length && (
-                  <div className="empty">
-                    {view === "Saved" &&
-                    !Object.values(book).some((b) => b.saved) ? (
-                      <>
-                        Bookmark a lead to review it here.
-                        <button
-                          className="back"
-                          onClick={() => navigate("Map")}
-                        >
-                          Browse leads
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        No matching leads.
-                        <button className="back" onClick={() => navigate(view)}>
-                          Clear search and filters
-                        </button>
-                      </>
-                    )}
-                  </div>
-                )}
-                {list.map((l) => (
-                  <div
-                    className={"row " + (hover === l.id ? "over" : "")}
-                    key={l.id}
-                    onMouseEnter={() => setHover(l.id)}
-                    onMouseLeave={() => setHover("")}
+                <details>
+                  <summary>View score breakdown</summary>
+                  {factors.map((f, i) => (
+                    <div key={f} className="line">
+                      {f}
+                      <b>
+                        {(active.values[i] * weights[i]).toFixed(1)} /{" "}
+                        {weights[i]}
+                      </b>
+                    </div>
+                  ))}
+                  <button
+                    className="back"
+                    onClick={() => setModal("Methodology")}
                   >
-                    <button className="open" onClick={() => choose(l.id)}>
-                      <Thumb i={l.icon} />
-                      <span>
-                        <strong>{l.title}</strong>
-                        <span className="place">
-                          <MapPin size={15} />
-                          {l.place}, CO
-                        </span>
-                        <span className="meta">
-                          <i className={l.priority} />
-                          {l.priority} priority
-                          <em />
-                          {l.group}
-                        </span>
-                      </span>
-                    </button>
-                    {star(l)}
-                  </div>
+                    How scoring works
+                  </button>
+                </details>
+                <h3>Research question</h3>
+                <p>{active.question}</p>
+                <p>Map centers represent proposed study areas only.</p>
+                <Counts lead={active} />
+                <Lookup
+                  lead={active}
+                  label="Refresh counts"
+                  done={(d) => setCounts({ ...counts, [active.id]: d })}
+                />
+                <h3>Alternative explanation</h3>
+                <p>{active.alternative}</p>
+                <h3>Next check</h3>
+                <p>{active.next}</p>
+                <h3>Sources</h3>
+                {active.refs.map((r) => (
+                  <a
+                    className="source"
+                    key={r}
+                    href={sources[r][1]}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {sources[r][0]} <ExternalLink size={14} />
+                  </a>
                 ))}
+                <h3>Research notes</h3>
+                <textarea
+                  aria-label="Research notes"
+                  placeholder="Add a note for your review…"
+                  value={book[active.id]?.notes || ""}
+                  onChange={(e) => write(active.id, { notes: e.target.value })}
+                />
+                <small>Stored in this browser. Included in CSV exports.</small>
               </div>
-            </>
-          )}
-        </section>
-        <Atlas
-          list={list}
-          focus={explore ? point : active}
-          active={selected}
-          choose={choose}
-          explore={explore}
-          pick={pick}
-          hover={hover}
-          setHover={setHover}
-        />
-      </main>
+            ) : (
+              <>
+                <div className="controls">
+                  <h1>
+                    {view === "Saved" ? "Saved leads" : "Discovery leads"}
+                  </h1>
+                  <div className="search">
+                    <label>
+                      <Search size={19} />
+                      <input
+                        type="search"
+                        aria-label="Search leads"
+                        placeholder="Search leads, species, habitats…"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                      />
+                    </label>
+                    <button onClick={() => setModal("Filters")}>
+                      <SlidersHorizontal size={17} />
+                      Filters{filters.length ? " (" + filters.length + ")" : ""}
+                    </button>
+                  </div>
+                  <div className="line">
+                    <span aria-live="polite">
+                      {list.length} {list.length === 1 ? "lead" : "leads"}
+                    </span>
+                    <label>
+                      Sort by{" "}
+                      <span className="sort">
+                        {sort}
+                        <ChevronDown size={15} />
+                        <select
+                          aria-label="Sort by"
+                          value={sort}
+                          onChange={(e) => setSort(e.target.value)}
+                        >
+                          <option>Priority</option>
+                          <option>Record gap</option>
+                          <option>Name</option>
+                        </select>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                <div className="rows">
+                  {!list.length && (
+                    <div className="empty">
+                      {view === "Saved" &&
+                      !Object.values(book).some((b) => b.saved) ? (
+                        <>
+                          Bookmark a lead to review it here.
+                          <button
+                            className="back"
+                            onClick={() => navigate("Map")}
+                          >
+                            Browse leads
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          No matching leads.
+                          <button
+                            className="back"
+                            onClick={() => navigate(view)}
+                          >
+                            Clear search and filters
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                  {list.map((l) => (
+                    <div
+                      className={"row " + (hover === l.id ? "over" : "")}
+                      key={l.id}
+                      onMouseEnter={() => setHover(l.id)}
+                      onMouseLeave={() => setHover("")}
+                    >
+                      <button className="open" onClick={() => choose(l.id)}>
+                        <Thumb i={l.icon} />
+                        <span>
+                          <strong>{l.title}</strong>
+                          <span className="place">
+                            <MapPin size={15} />
+                            {l.place}, CO
+                          </span>
+                          <span className="meta">
+                            <i className={l.priority} />
+                            {l.priority} priority
+                            <em />
+                            {l.group}
+                          </span>
+                        </span>
+                      </button>
+                      {star(l)}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
+          <Atlas
+            list={list}
+            focus={explore ? point : active}
+            active={selected}
+            choose={choose}
+            explore={explore}
+            pick={pick}
+            hover={hover}
+            setHover={setHover}
+          />
+        </main>
+      )}
       {modal && (
         <Modal close={() => setModal("")}>
           {modal === "Filters" ? (

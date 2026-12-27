@@ -1,5 +1,7 @@
 # Improvements and validation plan
 
+> This page describes the original atlas. See [Research v0.2](RESEARCH.md) for the automated scan, weekly updates, PostGIS and current roadmap.
+
 These are proposals, separate from the [shipped features](FEATURES.md). Prioritize the quality of evidence before extending the map or adding automated claims.
 
 ## Next release · Make comparisons more trustworthy

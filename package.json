@@ -1,6 +1,6 @@
 {
   "name": "terra-incognita",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,13 @@
     "preview": "vite preview",
     "terrain": "node scripts/terrain.mjs",
     "refresh": "node scripts/refresh.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "ingest": "node scripts/ingest.mjs",
+    "report": "node scripts/report.mjs",
+    "habitat": "node scripts/habitat.mjs",
+    "spatial": "node scripts/spatial.mjs",
+    "research-smoke": "node scripts/research-smoke.mjs",
+    "case-study": "node scripts/case-study.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
@@ -21,9 +27,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-postgis": "^0.3.4",
+    "@turf/boolean-point-in-polygon": "^7.5.1",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6",
+    "shpjs": "^6.2.0",
     "vite": "^8.4.6"
   }
 }

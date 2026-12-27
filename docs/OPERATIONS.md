@@ -1,5 +1,7 @@
 # Development and operations
 
+> This page describes the original atlas. See [Research v0.2](RESEARCH.md) for the automated scan, weekly updates, PostGIS and current roadmap.
+
 ## Architecture
 
 A static Vite application runs React and Leaflet entirely in the browser. The catalog, GBIF snapshot, illustrations, fonts and terrain are versioned with the app. A new visit requires a working site connection. There is no offline service worker. Optional live GBIF lookups require network access.

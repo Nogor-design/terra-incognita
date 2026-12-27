@@ -112,6 +112,9 @@ export function exportRows(items, book) {
       !!book[l.id]?.saved,
       book[l.id]?.notes,
     ]);
+  return serialize(rows);
+}
+export function serialize(rows) {
   return rows
     .map((row) =>
       row

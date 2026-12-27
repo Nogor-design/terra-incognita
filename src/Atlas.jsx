@@ -68,6 +68,14 @@ function fit(m) {
   const size = m.getSize();
   const min = Math.max(Math.log2(size.x / 2048), Math.log2(size.y / 1792)) + 8;
   m.setMinZoom(Math.ceil(min * 10) / 10);
+  if (m.getContainer().classList.contains("survey-map")) {
+    m.fitBounds(area, {
+      paddingTopLeft: [18, 44],
+      paddingBottomRight: [42, 38],
+      animate: false,
+    });
+    return;
+  }
   m.setView(
     [38.99, -105.92],
     Math.max(
@@ -93,6 +101,7 @@ export default function Atlas({
   pick,
   hover,
   setHover,
+  survey,
 }) {
   const container = useRef(),
     map = useRef(),
@@ -211,6 +220,11 @@ export default function Atlas({
     }
     const group = L.layerGroup().addTo(m);
     const { lat, lng } = focus;
+    if (survey) {
+      m.panInside([lat, lng], { padding: [60, 55] });
+      return;
+    }
+
     for (const d of [0.75, 0.25])
       L.rectangle(
         [
@@ -228,6 +242,57 @@ export default function Atlas({
     m.panInside([lat, lng], { padding: [80, 90] });
     return () => group.remove();
   }, [focus?.lat, focus?.lng]);
+  useEffect(() => {
+    if (!survey) return;
+    const m = map.current,
+      shapes = L.layerGroup().addTo(m);
+    for (const cell of survey.cells) {
+      const { lat, lng, top, number, id } = cell;
+      const selected = active === cell.cell,
+        peer = survey.peers.includes(cell.cell);
+      const fillColor =
+        top >= 80
+          ? "#a3361c"
+          : top >= 65
+            ? "#e38b31"
+            : top
+              ? "#f0d484"
+              : "#fcf8f0";
+      const box = L.rectangle(
+        [
+          [lat - 0.25, lng - 0.25],
+          [lat + 0.25, lng + 0.25],
+        ],
+        {
+          weight: selected ? 4 : peer ? 3 : 1,
+          color: selected ? "#04261b" : peer ? "#135952" : "#645c4b",
+          opacity: selected || peer ? 1 : 0.48,
+          fillColor: peer ? "#228e83" : fillColor,
+          fillOpacity: top || peer ? 0.62 : 0.2,
+          interactive: !!id,
+        },
+      ).addTo(shapes);
+      if (id) {
+        box.bindTooltip(cell.cell + " · " + cell.title + " · " + top, {
+          direction: "top",
+          sticky: true,
+        });
+        box.on("click", () => choose(id));
+      }
+      if (number)
+        L.marker([lat, lng], {
+          icon: L.divIcon({
+            className: "rank-dot",
+            html: String(number),
+            iconSize: [23, 23],
+          }),
+          interactive: false,
+          keyboard: false,
+        }).addTo(shapes);
+      if (selected || peer) box.bringToFront();
+    }
+    return () => shapes.remove();
+  }, [survey, active, choose]);
   return (
     <div
       className={
@@ -238,7 +303,7 @@ export default function Atlas({
     >
       <div
         ref={container}
-        className="map"
+        className={survey ? "map survey-map" : "map"}
         role="region"
         aria-label="Colorado research areas"
       />
@@ -307,7 +372,41 @@ export default function Atlas({
           <LocateFixed size={20} />
         </button>
       </div>
-      {!explore && (
+      {survey && (
+        <div className="heat-key float">
+          <strong>
+            {active ? "Matched terrain" : "Highest visible score"}
+          </strong>
+          {active ? (
+            <>
+              <span>
+                <i style={{ background: "#102a20" }} />
+                Target outline
+              </span>
+              <span>
+                <i style={{ background: "#228e83" }} />
+                Peers
+              </span>
+            </>
+          ) : (
+            <>
+              <span>
+                <i style={{ background: "#f0d484" }} />
+                1–64
+              </span>
+              <span>
+                <i style={{ background: "#e38b31" }} />
+                65–79
+              </span>
+              <span>
+                <i style={{ background: "#a3361c" }} />
+                80+
+              </span>
+            </>
+          )}
+        </div>
+      )}
+      {!explore && !survey && (
         <div className="legend float">
           <strong>Priority key</strong>
           {["High", "Medium", "Lower"].map((p, i) => (

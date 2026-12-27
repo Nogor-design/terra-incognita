@@ -1,5 +1,7 @@
 # Feature guide · v0.1
 
+> This page describes the original atlas. See [Research v0.2](RESEARCH.md) for the automated scan, weekly updates, PostGIS and current roadmap.
+
 ## Plan a review
 
 1. On **Map**, type a region, group, scientific taxon, ID or keyword from the research question. Search ignores case. The visible count and map pins follow the results.
