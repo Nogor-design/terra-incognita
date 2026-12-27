@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -26,7 +26,7 @@ jobs:
       - run: npm test
       - run: npm run report
       - run: npm run spatial
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: surveys
           path: published
@@ -37,7 +37,8 @@ jobs:
           cd published
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/observations.json reports/weekly.md reports/evidence.md
+          printf "Verified at %s UTC by [workflow run %s](https://github.com/%s/actions/runs/%s) using model commit %s.\n" "$(date -u +%FT%T)" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" > reports/last-run.md
+          git add data/observations.json reports/weekly.md reports/evidence.md reports/last-run.md
           if ! git diff --cached --quiet; then
             git commit -m "Refresh Colorado survey $(date -u +%F)"
             git push origin HEAD:surveys
