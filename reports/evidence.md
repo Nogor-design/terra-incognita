@@ -1,6 +1,6 @@
 # Grasshoppers & crickets · C10
 
-Colorado coverage review • 2026-12-27 • model 0.2.0 • C10-1458
+Colorado coverage review • 2026-12-28 • model 0.2.0 • C10-1458
 
 ## Question
 

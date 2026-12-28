@@ -1,4 +1,4 @@
-# Colorado weekly survey • 2026-12-27
+# Colorado weekly survey • 2026-12-28
 
 The scan evaluated 112 cells across 17 orders. It identified 297 reporting gaps. The 10 shortlisted comparisons below are automatically selected for investigation. They have no expert endorsement and are not probabilities of discovery.
 
